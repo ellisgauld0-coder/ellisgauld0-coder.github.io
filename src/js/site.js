@@ -120,6 +120,38 @@ if (typing && !reduceMotion) {
   setTimeout(tick, 2600);   // let the first line sit for a moment
 }
 
+// 7. Open pages almost instantly: when you hover over a link to another page on this
+//    site (or touch it on a phone), fetch that page in the background so it's ready
+//    by the time the click lands. Chrome and Edge already do this from the
+//    "speculationrules" in the page head, so this is for Safari and Firefox.
+const supportsRules = HTMLScriptElement.supports && HTMLScriptElement.supports("speculationrules");
+if (!supportsRules && !(navigator.connection && navigator.connection.saveData)) {
+  const fetched = new Set([location.pathname]);
+  const useLink = document.createElement("link").relList.supports?.("prefetch");
+  const prefetch = (a) => {
+    if (!a || a.origin !== location.origin || a.target === "_blank" || a.hasAttribute("download")) return;
+    const url = a.pathname + a.search;
+    if (fetched.has(url) || a.pathname === location.pathname) return;
+    fetched.add(url);
+    if (useLink) {
+      const l = document.createElement("link");
+      l.rel = "prefetch"; l.href = url;
+      document.head.appendChild(l);
+    } else {
+      fetch(url, { credentials: "same-origin", priority: "low" }).catch(() => {});
+    }
+  };
+  let hoverTimer;
+  document.addEventListener("mouseover", (e) => {
+    const a = e.target.closest && e.target.closest("a[href]");
+    if (!a) return;
+    clearTimeout(hoverTimer);
+    hoverTimer = setTimeout(() => prefetch(a), 65);   // ignore links the mouse just passes over
+  }, { passive: true });
+  document.addEventListener("mouseout", () => clearTimeout(hoverTimer), { passive: true });
+  document.addEventListener("touchstart", (e) => prefetch(e.target.closest && e.target.closest("a[href]")), { passive: true });
+}
+
 // 6. Market ticker under the hero (free TradingView widget). Skipped for
 //    people who turn off animations, since the strip scrolls constantly.
 const ticker = document.querySelector(".ticker-widget");

@@ -138,10 +138,17 @@ WhatsApp and others show `src/images/share-card.jpg` (your name over the
 castle). The little icon in the browser tab is `src/images/favicon.svg`.
 
 **Banner photos:** each part of the site has its own photo at the top:
-Blog `banner-north-sea.jpg`, Projects `banner-stonehaven.jpg`, Resume
-`banner-aberdeen.jpg` (each with a `-small` copy for phones). They're free
+Blog `banner-north-sea`, Projects `banner-stonehaven`, Resume
+`banner-aberdeen` (each as `-2400` for laptops and `-1000` for phones, in both
+`.webp` and `.jpg`). They're free
 Unsplash photos; the photographers are credited in `src/css/style.css`
 under "Banner photos", which is also where you swap them.
+
+**Original pictures:** the full-size originals of the castle, the banners and
+the tartan are kept in `src/images/originals/`. The site uses smaller, faster
+copies of the banners made from them (WebP with a JPG fallback). The castle
+is still the original full-quality JPG, and the tartan is the same picture
+saved as WebP (`tartan-keith-wool.webp`, with the JPG as a fallback).
 
 **Missing pages:** anyone who visits an address that doesn't exist sees
 the "Lost at sea" page, `src/404.njk`. GitHub Pages picks it up automatically.

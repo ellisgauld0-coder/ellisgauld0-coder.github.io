@@ -39,9 +39,31 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  {#- Start downloading this page's big top photo straight away, before the CSS asks for it
+      (phones get the smaller copy). Must match the pictures named in src/css/style.css. -#}
+  {%- set topPhoto = "" -%}
+  {%- if page.url.startsWith("/blog/") %}{% set topPhoto = "banner-north-sea" %}
+  {%- elif page.url.startsWith("/projects/") %}{% set topPhoto = "banner-stonehaven" %}
+  {%- elif page.url.startsWith("/resume/") %}{% set topPhoto = "banner-aberdeen" %}{% endif %}
+  {%- if topPhoto %}
+  <link rel="preload" as="image" type="image/webp" href="/images/{{ topPhoto }}-2400.webp" media="(min-width: 641px)" fetchpriority="high">
+  <link rel="preload" as="image" type="image/webp" href="/images/{{ topPhoto }}-1000.webp" media="(max-width: 640px)" fetchpriority="high">
+  {%- else %}{# the castle (homepage and anything else) #}
+  <link rel="preload" as="image" href="/images/hero-dunnottar-hd.jpg" media="(min-width: 641px)" fetchpriority="high">
+  <link rel="preload" as="image" href="/images/hero-dunnottar-hd-small.jpg" media="(max-width: 640px)" fetchpriority="high">
+  {%- endif %}
+  <link rel="preload" as="image" type="image/webp" href="/images/tartan-keith-wool.webp">
+
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&display=swap">
   <link rel="stylesheet" href="/css/style.css?v={{ buildVersion }}">
   <script src="/js/site.js?v={{ buildVersion }}" defer></script>
+
+  {#- Open pages almost instantly: Chrome and Edge fetch a page in the background as soon as
+      you hover over (or start to tap) a link to it. Other browsers get the same from site.js. #}
+  <script type="speculationrules">
+  {"prefetch": [{"source": "document", "where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/*\\?*"}}, {"not": {"selector_matches": "[target=_blank], [download]"}}]}, "eagerness": "moderate"}]}
+  </script>
 </head>
 <body class="{{ bodyClass }}">
   <a class="skip-link" href="#main">Skip to content</a>
