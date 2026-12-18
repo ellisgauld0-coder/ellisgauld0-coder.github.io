@@ -1,42 +1,27 @@
 /* ==========================================================
    Site styles
    To change the feel of the whole site, edit the colours and
-   fonts in the two blocks just below.
+   fonts in the block just below. The site is dark only.
    ========================================================== */
 
 :root {
-  --bg: #fbfbfa;
-  --surface: #ffffff;
-  --text: #16181d;
-  --on-text: #ffffff;       /* text on dark buttons */
-  --muted: #5d6470;
-  --line: #e7e7e4;
-  --accent: #3b5bdb;        /* main highlight colour */
-  --accent-2: #0ca678;      /* second colour used in gradients */
-  --glow: rgba(59, 91, 219, 0.14);
-  --shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 8px 24px rgba(16, 24, 40, 0.06);
+  color-scheme: dark;
+  --bg: #0b0d12;
+  --surface: #12151c;
+  --text: #eceef2;
+  --on-text: #0b0d12;       /* text on light buttons */
+  --muted: #9aa1ad;
+  --line: #232733;
+  --accent: #8fb0cf;        /* main highlight colour: North Sea blue */
+  --accent-2: #9cc58a;      /* second colour: Dunnottar moss green */
+  --glow: rgba(143, 176, 207, 0.16);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px rgba(0, 0, 0, 0.35);
 
   --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --wide: 68rem;            /* page width */
   --narrow: 42rem;          /* width of text on posts/pages */
   --radius: 16px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* Dark colours: used when the Mac is in dark mode, or chosen with the switch */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0b0d12; --surface: #12151c; --text: #eceef2; --on-text: #0b0d12; --muted: #9aa1ad;
-    --line: #232733; --accent: #7c9cff; --accent-2: #38d9a9;
-    --glow: rgba(124, 156, 255, 0.16);
-    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px rgba(0, 0, 0, 0.35);
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #0b0d12; --surface: #12151c; --text: #eceef2; --on-text: #0b0d12; --muted: #9aa1ad;
-  --line: #232733; --accent: #7c9cff; --accent-2: #38d9a9;
-  --glow: rgba(124, 156, 255, 0.16);
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px rgba(0, 0, 0, 0.35);
 }
 
 /* ---------- Basics ---------- */
@@ -116,21 +101,6 @@ img { max-width: 100%; height: auto; border-radius: 12px; }
 .site-nav a[aria-current="page"]::after {
   content: ""; position: absolute; left: 50%; bottom: .1rem; width: 4px; height: 4px;
   border-radius: 50%; background: var(--accent); transform: translateX(-50%);
-}
-
-.theme-toggle {
-  display: grid; place-items: center; width: 2.25rem; height: 2.25rem; margin-left: .35rem;
-  border: 1px solid var(--line); border-radius: 999px; background: var(--surface);
-  color: var(--muted); cursor: pointer; transition: color .2s, transform .5s var(--ease);
-}
-.theme-toggle:hover { color: var(--text); transform: rotate(25deg); }
-.theme-toggle svg { width: 1.05rem; height: 1.05rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
-.theme-toggle .icon-moon { display: none; }
-:root[data-theme="dark"] .theme-toggle .icon-sun { display: none; }
-:root[data-theme="dark"] .theme-toggle .icon-moon { display: block; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .theme-toggle .icon-sun { display: none; }
-  :root:not([data-theme="light"]) .theme-toggle .icon-moon { display: block; }
 }
 
 /* ---------- Home: hero ---------- */
@@ -339,7 +309,7 @@ a.card:hover .card-foot span { transform: translateX(4px); }
 }
 .site-header { box-shadow: 0 2px 12px rgba(0, 0, 0, .25); }
 /* text sits on small dark see-through tabs so it reads clearly over the busy check */
-.site-header .brand-name, .site-nav a, .site-footer p:not(.footer-links), .site-footer a, .theme-toggle {
+.site-header .brand-name, .site-nav a, .site-footer p:not(.footer-links), .site-footer a {
   background: rgba(10, 14, 20, .62);
   -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
   border-radius: 999px;
@@ -349,10 +319,8 @@ a.card:hover .card-foot span { transform: translateX(4px); }
 .site-nav a:hover { background: rgba(10, 14, 20, .85); }
 .site-footer p:not(.footer-links), .site-footer a { display: inline-block; padding: .3rem .85rem; }
 .footer-links { gap: .5rem; }
-.theme-toggle { border-color: rgba(255, 255, 255, .25); }
 .site-footer { border-top: 0; }
 .site-nav a[aria-current="page"]::after { background: #fff; }
-.theme-toggle { border-color: rgba(255, 255, 255, .3); }
 
 /* ---------- Scroll reveal ---------- */
 .js .reveal { opacity: 0; transform: translateY(1.5rem); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: calc(var(--i, 0) * 80ms); }
@@ -364,7 +332,6 @@ a.card:hover .card-foot span { transform: translateX(4px); }
   .header-inner { gap: .5rem; }
   .site-nav { gap: 0; }
   .site-nav a { padding: .35rem .5rem; font-size: .88rem; }
-  .theme-toggle { margin-left: .15rem; }
   .post-list a { grid-template-columns: 1fr; }
   .post-list time { grid-row: auto; grid-column: 1; }
 }

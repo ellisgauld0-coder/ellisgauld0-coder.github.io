@@ -16,7 +16,7 @@ my-website/
 │   ├── projects/             ← one file per project
 │   ├── images/               ← put pictures here
 │   ├── css/style.css         ← colours, fonts and animations
-│   └── js/site.js            ← dark-mode switch and scroll animations
+│   └── js/site.js            ← typing effect and scroll animations
 ├── .github/workflows/        ← publishes the site to GitHub Pages (don't need to touch)
 └── _site/                    ← the finished site Eleventy builds (don't edit, it's rebuilt)
 ```
@@ -102,9 +102,10 @@ It will be at `/now/`. To put it in the top menu, add a line to `nav` in
 ## Change the look
 
 Open `src/css/style.css`. The colours and fonts are at the top under `:root`;
-`--accent` and `--accent-2` are the two colours used for the gradient on your
-name, the logo and links. The site follows the visitor's light/dark setting,
-and the round button in the top-right switches it by hand.
+`--accent` and `--accent-2` are the highlight colours used for links, labels
+and small details. The site has one dark look for everyone. The shimmering
+colours on your name and the EG logo are set under `.hero-name .grad` and
+`.brand-mark`.
 
 ## Publish your changes
 
