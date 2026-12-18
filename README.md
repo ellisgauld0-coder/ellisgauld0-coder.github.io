@@ -130,6 +130,12 @@ npm run deploy -- "Added a post about my placement"
 About a minute later the live site shows your changes. (If it looks
 unchanged, refresh the page with Cmd + Shift + R.)
 
+**Swapping a picture?** Give the new file a new name (for example
+`hero-dunnottar-2.jpg`) and update the name where it's used, rather than
+overwriting the old file with the same name. Browsers keep saved copies of
+pictures, so a file with the same name can keep showing the old picture for
+visitors who've been to the site before.
+
 How it works: `npm run deploy` builds the finished site, saves your source
 files to the `main` branch on GitHub, and uploads the finished pages to the
 `gh-pages` branch, which GitHub Pages serves. The script is `publish.sh`.
