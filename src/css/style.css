@@ -339,6 +339,14 @@ a.card:hover .card-foot span { transform: translateX(4px); }
   }
 }
 
+/* Each home section's small label (ABOUT, FOCUS...) and its "All ... →" link take one
+   colour from the shimmering gradient on the name */
+.tone-green { --tone: #9cc58a; }   /* moss green */
+.tone-blue  { --tone: #8fb0cf; }   /* sea blue-grey */
+.tone-peach { --tone: #e9b796; }   /* sunset peach */
+.tone-mist  { --tone: #bcb4b3; }   /* the soft grey where the blue and peach blend */
+[class*="tone-"] .section-label, [class*="tone-"] .link-arrow { color: var(--tone); }
+
 /* ---------- Tartan banner and footer: Clan Keith, weathered (image: src/images/tartan-keith-wool.jpg: woven Keith pattern with real wool texture from a free Unsplash photo) ---------- */
 .site-header, .site-header.scrolled, .site-footer {
   /* light text colours so everything reads clearly on the dark tartan */
