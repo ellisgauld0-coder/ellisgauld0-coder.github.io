@@ -11,6 +11,9 @@ bodyClass: home
     <h1 class="hero-name" aria-label="{{ site.name }}">
       {%- for word in site.name.split(" ") %}<span class="word rise" style="--i:{{ loop.index }}">{% if loop.index == 2 or loop.index == 3 %}<span class="grad">{{ word }}</span>{% else %}{{ word }}{% endif %}</span>{% if loop.index == 2 %}<br>{% else %} {% endif %}{% endfor -%}
     </h1>
+    {%- if site.typing %}
+    <p class="typing rise" style="--i:5" data-lines='{{ site.typing | dump }}'><span class="typing-text">{{ site.typing[0] }}</span><span class="caret" aria-hidden="true"></span></p>
+    {%- endif %}
     <p class="hero-tagline rise" style="--i:5">{{ site.tagline }}</p>
     <div class="hero-actions rise" style="--i:6">
       <a class="button" href="/projects/">See my work <span aria-hidden="true">→</span></a>

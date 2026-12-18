@@ -40,3 +40,24 @@ document.querySelectorAll(".card").forEach((card) => {
     card.style.setProperty("--my", `${e.clientY - r.top}px`);
   });
 });
+
+// 5. Typing animation under the name (lines come from src/_data/site.json)
+const typing = document.querySelector(".typing");
+if (typing && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const lines = JSON.parse(typing.dataset.lines || "[]");
+  const out = typing.querySelector(".typing-text");
+  let line = 0, chars = lines[0].length, deleting = true;
+  const tick = () => {
+    const text = lines[line];
+    if (deleting) {
+      chars--;
+      if (chars <= 0) { deleting = false; line = (line + 1) % lines.length; }
+    } else {
+      chars++;
+      if (chars >= lines[line].length) { deleting = true; out.textContent = lines[line]; return setTimeout(tick, 2200); }
+    }
+    out.textContent = lines[line].slice(0, Math.max(chars, 0));
+    setTimeout(tick, deleting ? 35 : 70);
+  };
+  setTimeout(tick, 2600);   // let the first line sit for a moment
+}

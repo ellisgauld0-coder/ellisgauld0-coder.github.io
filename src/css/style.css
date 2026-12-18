@@ -166,7 +166,19 @@ img { max-width: 100%; height: auto; border-radius: 12px; }
 }
 @keyframes shimmer { to { background-position: 200% center; } }
 
-.hero-tagline { max-width: 38rem; margin: 1.75rem 0 0; font-size: clamp(1.1rem, 2.2vw, 1.3rem); line-height: 1.55; color: var(--muted); }
+/* Typing line under the name */
+.typing {
+  display: flex; align-items: center; min-height: 1.6em; margin: 1.5rem 0 0;
+  font-size: clamp(1.15rem, 2.6vw, 1.6rem); font-weight: 600; letter-spacing: -0.01em; color: var(--text);
+}
+.typing::before { content: "→"; margin-right: .6rem; color: var(--accent); }
+.caret {
+  display: inline-block; width: 3px; height: 1.1em; margin-left: 3px; border-radius: 2px;
+  background: var(--accent); animation: blink 1s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+.hero-tagline { max-width: 38rem; margin: 1.25rem 0 0; text-wrap: balance; font-size: clamp(1.1rem, 2.2vw, 1.3rem); line-height: 1.55; color: var(--muted); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2.25rem; }
 
 /* Hero entrance animation (each piece arrives in turn) */

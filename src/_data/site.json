@@ -1,13 +1,31 @@
 {
   "name": "Ellis Michael Alexander Gauld",
-  "tagline": "Accounting and finance student at Robert Gordon University. Aiming high, and aiming to build a career that leaves things better than I found them.",
+  "tagline": "Building a Career in Corporate Finance & Investment",
+  "typing": [
+    "A Clear Voice in Any Room",
+    "Built to Adapt",
+    "Focused on Maximising Value",
+    "Resilient by Nature"
+  ],
   "description": "The personal website of Ellis Michael Alexander Gauld, accounting and finance student at Robert Gordon University.",
   "email": "",
   "links": [],
   "nav": [
-    { "label": "Home", "url": "/" },
-    { "label": "Blog", "url": "/blog/" },
-    { "label": "Projects", "url": "/projects/" },
-    { "label": "Resume", "url": "/resume/" }
+    {
+      "label": "Home",
+      "url": "/"
+    },
+    {
+      "label": "Blog",
+      "url": "/blog/"
+    },
+    {
+      "label": "Projects",
+      "url": "/projects/"
+    },
+    {
+      "label": "Resume",
+      "url": "/resume/"
+    }
   ]
 }
