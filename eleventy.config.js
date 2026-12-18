@@ -18,6 +18,9 @@ export default function (eleventyConfig) {
   );
   // Turns a date into "2026-12-18" (for <time> tags)
   eleventyConfig.addFilter("isoDate", (date) => new Date(date).toISOString().slice(0, 10));
+  // A new version tag on every build, so browsers always load the latest CSS/JS
+  const buildVersion = Date.now().toString(36);
+  eleventyConfig.addGlobalData("buildVersion", buildVersion);
   // The current year, for the footer
   eleventyConfig.addGlobalData("year", () => new Date().getFullYear());
   // First n items of a list
