@@ -106,40 +106,33 @@ Open `src/css/style.css`. The colours and fonts are at the top under `:root`;
 name, the logo and links. The site follows the visitor's light/dark setting,
 and the round button in the top-right switches it by hand.
 
-## Publish on GitHub Pages (free)
+## Publish your changes
 
-You do this once; after that, publishing is one command.
+Your site is live at **https://ellisgauld0-coder.github.io/**
+(source files: https://github.com/ellisgauld0-coder/ellisgauld0-coder.github.io).
 
-1. Create a free account at <https://github.com>.
-2. Create a new repository (the **+** button → *New repository*). Name it
-   `my-website` (your site will be at `https://YOUR-USERNAME.github.io/my-website/`),
-   or name it `YOUR-USERNAME.github.io` to get the shorter address
-   `https://YOUR-USERNAME.github.io/`. Leave all the "initialize" boxes unticked.
-3. In the repository, go to **Settings → Pages** and under *Source* choose
-   **GitHub Actions**.
-4. In Terminal, send your site to GitHub (replace the address with the one
-   GitHub shows you):
-
-   ```bash
-   cd ~/CLAUDE/my-website
-   git init -b main
-   git add .
-   git commit -m "First version of my website"
-   git remote add origin https://github.com/YOUR-USERNAME/my-website.git
-   git push -u origin main
-   ```
-
-   Git may ask you to sign in to GitHub the first time.
-5. Open the **Actions** tab in your repository and wait for the green tick
-   (about a minute). Your site is live.
-
-### Publishing changes later
+After you've added or changed anything, open Terminal and run:
 
 ```bash
 cd ~/CLAUDE/my-website
-git add .
-git commit -m "New post"
-git push
 ```
 
-A minute later the live site is updated.
+```bash
+npm run deploy
+```
+
+To leave a note about what changed (handy later), add it in quotes:
+
+```bash
+npm run deploy -- "Added a post about my placement"
+```
+
+About a minute later the live site shows your changes. (If it looks
+unchanged, refresh the page with Cmd + Shift + R.)
+
+How it works: `npm run deploy` builds the finished site, saves your source
+files to the `main` branch on GitHub, and uploads the finished pages to the
+`gh-pages` branch, which GitHub Pages serves. The script is `publish.sh`.
+
+If GitHub ever asks you to sign in again, run `~/.local/bin/gh auth login --web`
+and follow the steps (it gives you a code to type in at github.com/login/device).

@@ -296,6 +296,10 @@ a.card:hover .card-foot span { transform: translateX(4px); }
   .post-list time { grid-row: auto; grid-column: 1; }
 }
 
+@media (max-width: 400px) {
+  .site-nav .nav-home { display: none; }   /* the logo already links home */
+}
+
 /* Respect people who turn off animations in their settings */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
