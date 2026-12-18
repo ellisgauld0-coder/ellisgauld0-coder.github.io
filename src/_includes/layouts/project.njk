@@ -1,14 +1,21 @@
 ---
 layout: layouts/base.njk
 ---
-<article class="container prose-wrap">
-  <header class="page-header reveal">
-    <a class="back-link" href="/projects/">← Projects</a>
-    <h1>{{ title }}</h1>
-    {% if summary %}<p class="lead">{{ summary }}</p>{% endif %}
-    {% if link %}<p><a class="button" href="{{ link }}">Visit the project <span aria-hidden="true">→</span></a></p>{% endif %}
-  </header>
-  <div class="prose reveal">
-    {{ content | safe }}
+<section class="page-banner">
+  {% include "partials/photo.njk" %}
+  <div class="container narrow">
+    <header class="page-header">
+      <a class="back-link rise" style="--i:0" href="/projects/">← Projects</a>
+      <h1 class="rise" style="--i:1">{{ title }}</h1>
+      {% if summary %}<p class="lead rise" style="--i:2">{{ summary }}</p>{% endif %}
+      {% if link %}<p class="rise" style="--i:3"><a class="button" href="{{ link }}">Visit the project <span aria-hidden="true">→</span></a></p>{% endif %}
+    </header>
   </div>
-</article>
+</section>
+<section class="section section-tartan page-body">
+  <article class="container narrow">
+    <div class="prose reveal">
+      {{ content | safe }}
+    </div>
+  </article>
+</section>

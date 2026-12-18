@@ -1,13 +1,20 @@
 ---
 layout: layouts/base.njk
 ---
-<article class="container prose-wrap">
-  <header class="page-header reveal">
-    <a class="back-link" href="/blog/">← Blog</a>
-    <h1>{{ title }}</h1>
-    {% if date %}<p class="meta"><time datetime="{{ date | isoDate }}">{{ date | readableDate }}</time>{% for t in tags %}{% if t != "posts" %}<span class="chip">{{ t }}</span>{% endif %}{% endfor %}</p>{% endif %}
-  </header>
-  <div class="prose reveal">
-    {{ content | safe }}
+<section class="page-banner">
+  {% include "partials/photo.njk" %}
+  <div class="container narrow">
+    <header class="page-header">
+      <a class="back-link rise" style="--i:0" href="/blog/">← Blog</a>
+      <h1 class="rise" style="--i:1">{{ title }}</h1>
+      {% if date %}<p class="meta rise" style="--i:2"><time datetime="{{ date | isoDate }}">{{ date | readableDate }}</time>{% for t in tags %}{% if t != "posts" %}<span class="chip">{{ t }}</span>{% endif %}{% endfor %}</p>{% endif %}
+    </header>
   </div>
-</article>
+</section>
+<section class="section section-tartan page-body">
+  <article class="container narrow">
+    <div class="prose reveal">
+      {{ content | safe }}
+    </div>
+  </article>
+</section>

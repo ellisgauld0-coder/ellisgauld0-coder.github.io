@@ -1,12 +1,19 @@
 ---
 layout: layouts/base.njk
 ---
-<article class="container prose-wrap">
-  <header class="page-header reveal">
-    <h1>{{ title }}</h1>
-    {% if description %}<p class="lead">{{ description }}</p>{% endif %}
-  </header>
-  <div class="prose reveal">
-    {{ content | safe }}
+<section class="page-banner">
+  {% include "partials/photo.njk" %}
+  <div class="container narrow">
+    <header class="page-header">
+      <h1 class="rise" style="--i:1">{{ title }}</h1>
+      {% if description %}<p class="lead rise" style="--i:2">{{ description }}</p>{% endif %}
+    </header>
   </div>
-</article>
+</section>
+<section class="section section-tartan page-body">
+  <article class="container narrow">
+    <div class="prose reveal">
+      {{ content | safe }}
+    </div>
+  </article>
+</section>

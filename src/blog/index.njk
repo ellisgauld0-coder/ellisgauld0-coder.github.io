@@ -4,20 +4,27 @@ title: Blog
 description: Notes on what I'm learning, reading and working on.
 permalink: /blog/
 ---
-<div class="container prose-wrap">
-  <header class="page-header reveal">
-    <h1>{{ title }}</h1>
-    <p class="lead">{{ description }}</p>
-  </header>
-  <ul class="post-list reveal" style="--i:1">
-    {%- for post in collections.posts %}
-    <li><a href="{{ post.url }}">
-      <span class="title">{{ post.data.title }}</span>
-      <time datetime="{{ post.date | isoDate }}">{{ post.date | readableDate }}</time>
-      {% if post.data.description %}<span class="desc">{{ post.data.description }}</span>{% endif %}
-    </a></li>
-    {%- else %}
-    <li class="empty">No posts yet.</li>
-    {%- endfor %}
-  </ul>
-</div>
+<section class="page-banner">
+  {% include "partials/photo.njk" %}
+  <div class="container narrow">
+    <header class="page-header">
+      <h1 class="rise" style="--i:1">{{ title }}</h1>
+      <p class="lead rise" style="--i:2">{{ description }}</p>
+    </header>
+  </div>
+</section>
+<section class="section section-tartan page-body tone-mist">
+  <div class="container narrow">
+    <ul class="post-list reveal" style="--i:1">
+      {%- for post in collections.posts %}
+      <li><a href="{{ post.url }}">
+        <span class="title">{{ post.data.title }}</span>
+        <time datetime="{{ post.date | isoDate }}">{{ post.date | readableDate }}</time>
+        {% if post.data.description %}<span class="desc">{{ post.data.description }}</span>{% endif %}
+      </a></li>
+      {%- else %}
+      <li class="empty">No posts yet.</li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>

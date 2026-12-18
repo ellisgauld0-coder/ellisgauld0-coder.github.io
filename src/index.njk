@@ -5,7 +5,7 @@ bodyClass: home
 ---
 {# ---------- Big intro at the top ---------- #}
 <section class="hero hero-image">
-  <div class="hero-bg" aria-hidden="true"><span class="blob blob-1"></span><span class="blob blob-2"></span></div>
+  {% include "partials/photo.njk" %}
   <div class="container">
     <p class="eyebrow rise" style="--i:0"><span class="dot"></span>Accounting &amp; Finance<span class="hide-sm"> · Robert Gordon University</span></p>
     <h1 class="hero-name" aria-label="{{ site.name }}">
@@ -21,6 +21,12 @@ bodyClass: home
     </div>
   </div>
 </section>
+
+{# ---------- Market ticker (TradingView, free widget; the symbols are listed in src/js/site.js) ---------- #}
+<div class="ticker" role="region" aria-label="Live market prices">
+  <div class="ticker-widget tradingview-widget-container"><div class="tradingview-widget-container__widget"></div></div>
+  <p class="ticker-credit"><a href="https://www.tradingview.com/" rel="noopener nofollow" target="_blank">Market data by TradingView</a></p>
+</div>
 
 {# ---------- About ---------- #}
 <section class="section section-alt tone-green">

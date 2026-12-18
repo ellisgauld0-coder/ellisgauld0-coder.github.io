@@ -52,8 +52,8 @@ img { max-width: 100%; height: auto; border-radius: 12px; }
 
 .container { width: 100%; max-width: var(--wide); margin: 0 auto; padding: 0 1.5rem; }
 
-.skip-link { position: absolute; left: -999px; top: 1rem; }
-.skip-link:focus { left: 1rem; z-index: 100; background: var(--surface); padding: .5rem 1rem; }
+.skip-link { position: absolute; left: 1rem; top: 1rem; transform: translateY(-300%); }
+.skip-link:focus { transform: none; z-index: 100; background: var(--surface); padding: .5rem 1rem; }
 
 /* Smooth fade between pages (modern browsers) */
 @view-transition { navigation: auto; }
@@ -153,6 +153,12 @@ img { max-width: 100%; height: auto; border-radius: 12px; }
   background: var(--accent); animation: blink 1s steps(1) infinite;
 }
 @keyframes blink { 50% { opacity: 0; } }
+/* Once the hero has scrolled away, the blinking cursor and slow photo zoom stop.
+   (The cursor kept blinking on its own layer and could show through as a small
+   white mark just under the header on the left.) */
+.offscreen .caret { animation: none; visibility: hidden; }
+.offscreen .photo { animation-play-state: paused; }
+.js .rise.done { filter: none; transform: none; opacity: 1; animation: none; }
 
 .hero-tagline { max-width: 38rem; margin: 1.25rem 0 0; text-wrap: balance; font-size: clamp(1.1rem, 2.2vw, 1.3rem); line-height: 1.55; color: var(--muted); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2.25rem; }
@@ -166,20 +172,30 @@ img { max-width: 100%; height: auto; border-radius: 12px; }
   display: flex; align-items: center;
   min-height: calc(100svh - 4.25rem);
   color: var(--text);
-  background:
-    linear-gradient(90deg, rgba(8, 10, 16, .78) 0%, rgba(8, 10, 16, .55) 42%, rgba(8, 10, 16, .12) 75%, rgba(8, 10, 16, 0) 100%),
-    url("../images/hero-dunnottar-hd.jpg") center 45% / cover no-repeat;
   background-color: #1a1f2a;
 }
 .hero-image > .container { width: 100%; }
 .hero-image .button.ghost { background: rgba(12, 16, 24, .45); border-color: rgba(255, 255, 255, .35); }
+
+/* The castle photo layer, used by the homepage hero and the banners on other pages.
+   .photo-move drifts down slightly as you scroll (parallax, set in site.js);
+   .photo zooms in very slowly (Ken Burns); .photo-layer::after is the dark fade on top. */
+.photo-layer { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.photo-move { position: absolute; inset: -10% 0; transform: translate3d(0, var(--parallax, 0px), 0); will-change: transform; }
+.photo {
+  position: absolute; inset: 0;
+  background: url("../images/hero-dunnottar-hd.jpg") var(--photo-pos, center 45%) / cover no-repeat;
+  transform-origin: 70% 45%;
+  animation: ken-burns 45s ease-in-out infinite alternate;
+}
+@keyframes ken-burns { from { transform: scale(1); } to { transform: scale(1.08); } }
+.photo-layer::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(8, 10, 16, .78) 0%, rgba(8, 10, 16, .55) 42%, rgba(8, 10, 16, .12) 75%, rgba(8, 10, 16, 0) 100%);
+}
 @media (max-width: 640px) {   /* phones: text spans the width, so darken evenly; smaller photo loads faster */
-  .hero-image {
-    background:
-      linear-gradient(rgba(8, 10, 16, .55), rgba(8, 10, 16, .7)),
-      url("../images/hero-dunnottar-hd-small.jpg") 72% center / cover no-repeat;
-    background-color: #1a1f2a;
-  }
+  .photo { background-image: url("../images/hero-dunnottar-hd-small.jpg"); --photo-pos: 72% center; }
+  .photo-layer::after { background: linear-gradient(rgba(8, 10, 16, .55), rgba(8, 10, 16, .7)); }
 }
 .hero-image .hero-bg { display: none; }   /* the photo replaces the dot grid and glows */
 
@@ -298,11 +314,11 @@ a.card:hover .card-foot span { transform: translateX(4px); }
 /* ---------- Home page section backgrounds ---------- */
 /* 1. The hero photo fades into the first section in a deep slate blue from the stormy sky */
 .hero-image::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 30%;
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 30%; z-index: 1;
   background: linear-gradient(to bottom, rgba(18, 26, 38, 0), rgba(18, 26, 38, .65) 55%, #121a26);
   pointer-events: none;
 }
-.hero-image > .container { position: relative; z-index: 1; }
+.hero-image > .container { position: relative; z-index: 2; }
 
 /* 2. Sections alternate between near-black and a slightly lighter blue-slate */
 .section-alt { background: #121a26; }
@@ -354,7 +370,71 @@ a.card:hover .card-foot span { transform: translateX(4px); }
 .contact-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
 .contact-actions .button { gap: .55rem; }
 .contact-actions svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-main:has(.contact) + .site-footer { margin-top: 0; }   /* the footer sits straight under this section */
+main:has(> .section:last-child) + .site-footer { margin-top: 0; }   /* the footer sits straight under the last section */
+
+/* ---------- Banner at the top of every other page (Blog, Projects, Resume, posts, projects) ---------- */
+.page-banner {
+  --text: #f4f6f8; --muted: #d5dae1; --line: rgba(255, 255, 255, .22); --accent: #8fb0cf; --glow: rgba(143, 176, 207, .22);
+  position: relative; overflow: hidden; isolation: isolate;
+  display: flex; align-items: flex-end;
+  min-height: clamp(17rem, 42vh, 25rem);
+  padding: clamp(3.5rem, 8vw, 5rem) 0 clamp(2.5rem, 5vw, 3.5rem);
+  color: var(--text); background-color: #1a1f2a;
+}
+.page-banner .photo-layer::after { background: linear-gradient(90deg, rgba(8, 10, 16, .85) 0%, rgba(8, 10, 16, .62) 45%, rgba(8, 10, 16, .25) 80%, rgba(8, 10, 16, .1) 100%); }
+.page-banner::after {   /* fades into the near-black section below */
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 45%; z-index: 1; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(11, 13, 18, 0), rgba(11, 13, 18, .7) 60%, #0b0d12);
+}
+.page-banner > .container { position: relative; z-index: 2; }
+.page-banner + .section { border-top: 0; }   /* the banner fades straight into the page, no divider */
+.page-body.section { padding-top: clamp(2rem, 5vw, 3rem); }
+.page-banner .page-header { margin: 0; }
+.page-banner .lead, .page-banner .meta { color: var(--muted); }
+.page-banner .back-link { color: var(--muted); }
+.page-banner .back-link:hover { color: var(--text); }
+.page-banner .button { margin-top: .5rem; }
+.container.narrow { max-width: calc(var(--narrow) + 3rem); }
+.page-body { padding-top: clamp(2rem, 5vw, 3rem); }
+@media (max-width: 640px) {
+  .page-banner .photo-layer::after { background: linear-gradient(rgba(8, 10, 16, .6), rgba(8, 10, 16, .78)); }
+}
+
+/* ---------- Page transitions: pages fade into each other (View Transitions API) ---------- */
+::view-transition-old(root) { animation: vt-fade-out .45s var(--ease) both; }
+::view-transition-new(root) { animation: vt-fade-in .7s var(--ease) both; }
+@keyframes vt-fade-out { to { opacity: 0; } }
+@keyframes vt-fade-in { from { opacity: 0; } }
+@supports not (view-transition-name: none) {   /* older browsers: the page gently fades in instead */
+  main { animation: vt-fade-in .7s var(--ease) both; }
+}
+
+/* ---------- Cards: spotlight that follows the cursor, and a slight 3D tilt (desktop only, set in site.js) ---------- */
+.card::before {
+  background:
+    radial-gradient(18rem circle at var(--mx, 50%) var(--my, 50%), rgba(143, 176, 207, .14), rgba(156, 197, 138, .06) 45%, transparent 70%);
+  transition: opacity .6s var(--ease);
+}
+.js .glow-cards .card.tilt { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift, 0px)); transition: transform .7s var(--ease), border-color .3s, box-shadow .6s var(--ease); }
+.js .glow-cards .card.tilt.tilting { transition: transform .25s ease-out, border-color .3s, box-shadow .6s var(--ease); }
+.js .glow-cards .card.tilt:hover { --lift: -4px; transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift)); }
+
+/* ---------- Market ticker under the hero (TradingView widget, loaded in site.js) ---------- */
+.ticker { position: relative; z-index: 1; background: #121a26; border-top: 1px solid rgba(255, 255, 255, .05); border-bottom: 1px solid rgba(255, 255, 255, .05); }
+.ticker-widget { min-height: 46px; }
+.ticker-widget iframe { display: block; color-scheme: light; }   /* without this the browser paints the widget's frame white behind our dark site */
+.ticker-credit { position: absolute; right: .75rem; bottom: -1.35rem; margin: 0; font-size: .68rem; }
+.ticker-credit a { color: rgba(213, 218, 225, .45); text-decoration: none; }
+.ticker-credit a:hover { color: var(--muted); }
+.no-ticker .ticker { display: none; }
+
+/* ---------- Scroll progress bar just under the header (tartan green to tartan blue) ---------- */
+.scroll-progress {
+  position: absolute; left: 0; right: 0; bottom: -3px; height: 3px; pointer-events: none;
+  background: linear-gradient(90deg, #7f9c6c, #7391b6);
+  transform: scaleX(var(--progress, 0)); transform-origin: left center;
+  box-shadow: 0 0 8px rgba(115, 145, 182, .45);
+}
 
 /* ---------- Tartan banner and footer: Clan Keith, weathered (image: src/images/tartan-keith-wool.jpg: woven Keith pattern with real wool texture from a free Unsplash photo) ---------- */
 .site-header, .site-header.scrolled, .site-footer {
@@ -371,8 +451,7 @@ main:has(.contact) + .site-footer { margin-top: 0; }   /* the footer sits straig
 .site-header { box-shadow: 0 2px 12px rgba(0, 0, 0, .25); }
 /* text sits on small dark see-through tabs so it reads clearly over the busy check */
 .site-header .brand-name, .site-nav a, .site-footer p:not(.footer-links), .site-footer a {
-  background: rgba(10, 14, 20, .62);
-  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  background: rgba(10, 14, 20, .66);
   border-radius: 999px;
 }
 .site-header .brand-name { padding: .3rem .8rem; }
@@ -407,4 +486,9 @@ main:has(.contact) + .site-footer { margin-top: 0; }   /* the footer sits straig
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .js .rise, .js .reveal { opacity: 1; transform: none; filter: none; }
+  .photo-move { transform: none !important; }
+  .card.tilt { transform: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
 }

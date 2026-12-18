@@ -4,18 +4,25 @@ title: Projects
 description: Things I've made, studied or worked on.
 permalink: /projects/
 ---
-<div class="container wide-wrap">
-  <header class="page-header reveal">
-    <h1>{{ title }}</h1>
-    <p class="lead">{{ description }}</p>
-  </header>
-  <div class="grid">
-    {%- for project in collections.projects %}
-    <a class="card reveal" style="--i:{{ loop.index0 }}" href="{{ project.url }}">
-      <h3>{{ project.data.title }}</h3>
-      <p>{{ project.data.summary }}</p>
-      <span class="card-foot">View project <span aria-hidden="true">→</span></span>
-    </a>
-    {%- endfor %}
+<section class="page-banner">
+  {% include "partials/photo.njk" %}
+  <div class="container">
+    <header class="page-header">
+      <h1 class="rise" style="--i:1">{{ title }}</h1>
+      <p class="lead rise" style="--i:2">{{ description }}</p>
+    </header>
   </div>
-</div>
+</section>
+<section class="section section-tartan glow-cards page-body tone-peach">
+  <div class="container">
+    <div class="grid">
+      {%- for project in collections.projects %}
+      <a class="card reveal" style="--i:{{ loop.index0 }}" href="{{ project.url }}">
+        <h3>{{ project.data.title }}</h3>
+        <p>{{ project.data.summary }}</p>
+        <span class="card-foot">View project <span aria-hidden="true">→</span></span>
+      </a>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
