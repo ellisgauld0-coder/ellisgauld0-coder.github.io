@@ -27,6 +27,7 @@
 /* ---------- Basics ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+#main { scroll-margin-top: 4.25rem; }   /* jumping to #main (e.g. "Skip to content") never hides under the sticky header */
 body {
   margin: 0;
   font-family: var(--font);

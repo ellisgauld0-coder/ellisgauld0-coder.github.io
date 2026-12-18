@@ -2,6 +2,24 @@
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
 
+// 0. Every page opens at the very top. The browser isn't allowed to restore an
+//    old scroll position, and a leftover "#main" is tidied out of the address.
+//    (A link to a specific section, like /page/#something, still jumps there.)
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+if (location.hash === "#main" || location.hash === "#") {
+  history.replaceState(history.state, "", location.pathname + location.search);
+}
+const toVeryTop = () => { if (!location.hash) window.scrollTo({ top: 0, left: 0, behavior: "instant" }); };
+toVeryTop();
+addEventListener("load", toVeryTop);
+
+// "Back to top" in the footer glides to the very top without changing the address
+document.querySelectorAll(".to-top").forEach((link) =>
+  link.addEventListener("click", (e) => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+  }));
+
 // 1. Header gets a subtle background once you scroll, and the thin bar under
 //    it shows how far down the page you are
 const header = document.querySelector(".site-header");
