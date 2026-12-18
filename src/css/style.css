@@ -331,7 +331,6 @@ a.card:hover .card-foot span { transform: translateX(4px); }
 .section-tartan::before {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background: url("../images/tartan-keith-wool.jpg") 0 0 / 456px 456px repeat;
-  background-image: image-set(url("../images/tartan-keith-wool.webp") type("image/webp"), url("../images/tartan-keith-wool.jpg") type("image/jpeg"));
   opacity: .04;
 }
 
@@ -412,16 +411,17 @@ main:has(> .section:last-child) + .site-footer { margin-top: 0; }   /* the foote
              https://unsplash.com/photos/C_HJw4ZBFCc
    Castle (homepage and anything else): Dunnottar Castle, by John Roberts
              https://unsplash.com/photos/W6wJvZz3f1U
-   Each comes as WebP (smaller) with a JPG fallback, 2400px for laptops and 1000px for phones.
+   Laptops get a 2400px WebP; phones get a 1000px WebP at quality 75 (banner-*-phone.webp).
+   Both fall back to JPG in browsers without WebP.
    The full-size originals are in src/images/originals/.
    To swap one, save the new picture under a NEW file name and change it here. */
 .photo-north-sea .photo { background-image: url("../images/banner-north-sea-2400.jpg"); background-image: image-set(url("../images/banner-north-sea-2400.webp") type("image/webp"), url("../images/banner-north-sea-2400.jpg") type("image/jpeg")); --photo-pos: center 55%; }
 .photo-stonehaven .photo { background-image: url("../images/banner-stonehaven-2400.jpg"); background-image: image-set(url("../images/banner-stonehaven-2400.webp") type("image/webp"), url("../images/banner-stonehaven-2400.jpg") type("image/jpeg")); --photo-pos: center 60%; }
 .photo-aberdeen .photo { background-image: url("../images/banner-aberdeen-2400.jpg"); background-image: image-set(url("../images/banner-aberdeen-2400.webp") type("image/webp"), url("../images/banner-aberdeen-2400.jpg") type("image/jpeg")); --photo-pos: center 30%; }
 @media (max-width: 640px) {
-  .photo-north-sea .photo { background-image: url("../images/banner-north-sea-1000.jpg"); background-image: image-set(url("../images/banner-north-sea-1000.webp") type("image/webp"), url("../images/banner-north-sea-1000.jpg") type("image/jpeg")); --photo-pos: center center; }
-  .photo-stonehaven .photo { background-image: url("../images/banner-stonehaven-1000.jpg"); background-image: image-set(url("../images/banner-stonehaven-1000.webp") type("image/webp"), url("../images/banner-stonehaven-1000.jpg") type("image/jpeg")); --photo-pos: 75% center; }
-  .photo-aberdeen .photo { background-image: url("../images/banner-aberdeen-1000.jpg"); background-image: image-set(url("../images/banner-aberdeen-1000.webp") type("image/webp"), url("../images/banner-aberdeen-1000.jpg") type("image/jpeg")); --photo-pos: 40% center; }
+  .photo-north-sea .photo { background-image: url("../images/banner-north-sea-small.jpg"); background-image: image-set(url("../images/banner-north-sea-phone.webp") type("image/webp"), url("../images/banner-north-sea-small.jpg") type("image/jpeg")); --photo-pos: center center; }
+  .photo-stonehaven .photo { background-image: url("../images/banner-stonehaven-small.jpg"); background-image: image-set(url("../images/banner-stonehaven-phone.webp") type("image/webp"), url("../images/banner-stonehaven-small.jpg") type("image/jpeg")); --photo-pos: 75% center; }
+  .photo-aberdeen .photo { background-image: url("../images/banner-aberdeen-small.jpg"); background-image: image-set(url("../images/banner-aberdeen-phone.webp") type("image/webp"), url("../images/banner-aberdeen-small.jpg") type("image/jpeg")); --photo-pos: 40% center; }
 }
 
 /* The banner's bottom melts into the page: a long fade to near-black, and the
@@ -509,7 +509,7 @@ main:has(> .lost) + .site-footer { margin-top: 0; }
   box-shadow: 0 0 8px rgba(115, 145, 182, .45);
 }
 
-/* ---------- Tartan banner and footer: Clan Keith, weathered (image: src/images/tartan-keith-wool.webp, with .jpg fallback: woven Keith pattern with real wool texture from a free Unsplash photo) ---------- */
+/* ---------- Tartan banner and footer: Clan Keith, weathered (image: src/images/tartan-keith-wool.jpg: woven Keith pattern with real wool texture from a free Unsplash photo) ---------- */
 .site-header, .site-header.scrolled, .site-footer {
   /* light text colours so everything reads clearly on the dark tartan */
   --text: #ffffff; --muted: rgba(255, 255, 255, .82); --line: rgba(255, 255, 255, .18);
@@ -517,7 +517,6 @@ main:has(> .lost) + .site-footer { margin-top: 0; }
   color: var(--text);
   background:
     url("../images/tartan-keith-wool.jpg") 0 -160px / 456px 456px repeat;
-  background-image: image-set(url("../images/tartan-keith-wool.webp") type("image/webp"), url("../images/tartan-keith-wool.jpg") type("image/jpeg"));
   background-color: #4A5B70;
   border-color: rgba(0, 0, 0, .35);
   backdrop-filter: none; -webkit-backdrop-filter: none;

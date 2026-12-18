@@ -48,12 +48,12 @@
   {%- elif page.url.startsWith("/resume/") %}{% set topPhoto = "banner-aberdeen" %}{% endif %}
   {%- if topPhoto %}
   <link rel="preload" as="image" type="image/webp" href="/images/{{ topPhoto }}-2400.webp" media="(min-width: 641px)" fetchpriority="high">
-  <link rel="preload" as="image" type="image/webp" href="/images/{{ topPhoto }}-1000.webp" media="(max-width: 640px)" fetchpriority="high">
+  <link rel="preload" as="image" type="image/webp" href="/images/{{ topPhoto }}-phone.webp" media="(max-width: 640px)" fetchpriority="high">
   {%- else %}{# the castle (homepage and anything else) #}
   <link rel="preload" as="image" href="/images/hero-dunnottar-hd.jpg" media="(min-width: 641px)" fetchpriority="high">
   <link rel="preload" as="image" href="/images/hero-dunnottar-hd-small.jpg" media="(max-width: 640px)" fetchpriority="high">
   {%- endif %}
-  <link rel="preload" as="image" type="image/webp" href="/images/tartan-keith-wool.webp">
+  <link rel="preload" as="image" href="/images/tartan-keith-wool.jpg">
 
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&display=swap">
   <link rel="stylesheet" href="/css/style.css?v={{ buildVersion }}">
