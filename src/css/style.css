@@ -181,6 +181,31 @@ img { max-width: 100%; height: auto; border-radius: 12px; }
 .hero-tagline { max-width: 38rem; margin: 1.25rem 0 0; text-wrap: balance; font-size: clamp(1.1rem, 2.2vw, 1.3rem); line-height: 1.55; color: var(--muted); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2.25rem; }
 
+/* Hero with a photo behind it (image: src/images/hero.jpg, phone copy: hero-small.jpg)
+   A soft fade in the page colour sits behind the text on the left (white in light
+   mode, near-black in dark mode) and clears to show the photo on the right. */
+.hero-image {
+  --fade-strong: color-mix(in srgb, var(--bg) 88%, transparent);
+  --fade-mid: color-mix(in srgb, var(--bg) 65%, transparent);
+  --fade-clear: color-mix(in srgb, var(--bg) 0%, transparent);
+  display: flex; align-items: center;
+  min-height: calc(100svh - 4.25rem);
+  background:
+    linear-gradient(90deg, var(--fade-strong) 0%, var(--fade-mid) 42%, var(--fade-clear) 72%),
+    url("../images/hero.jpg") center / cover no-repeat;
+  background-color: var(--bg);
+}
+.hero-image > .container { width: 100%; }
+@media (max-width: 640px) {   /* phones: text spans the width, so fade evenly; smaller photo loads faster */
+  .hero-image {
+    background:
+      linear-gradient(var(--fade-mid), var(--fade-strong)),
+      url("../images/hero-small.jpg") center / cover no-repeat;
+    background-color: var(--bg);
+  }
+}
+.hero-image .hero-bg { display: none; }   /* the photo replaces the dot grid and glows */
+
 /* Hero entrance animation (each piece arrives in turn) */
 .js .rise { opacity: 0; transform: translateY(1.25rem); filter: blur(6px); animation: rise 1s var(--ease) forwards; animation-delay: calc(var(--i, 0) * 90ms + 80ms); }
 @keyframes rise { to { opacity: 1; transform: none; filter: none; } }
