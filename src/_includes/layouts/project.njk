@@ -1,0 +1,14 @@
+---
+layout: layouts/base.njk
+---
+<article class="container prose-wrap">
+  <header class="page-header reveal">
+    <a class="back-link" href="/projects/">← Projects</a>
+    <h1>{{ title }}</h1>
+    {% if summary %}<p class="lead">{{ summary }}</p>{% endif %}
+    {% if link %}<p><a class="button" href="{{ link }}">Visit the project <span aria-hidden="true">→</span></a></p>{% endif %}
+  </header>
+  <div class="prose reveal">
+    {{ content | safe }}
+  </div>
+</article>

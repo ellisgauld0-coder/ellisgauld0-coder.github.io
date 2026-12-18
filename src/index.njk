@@ -1,0 +1,95 @@
+---
+layout: layouts/base.njk
+title: Home
+bodyClass: home
+---
+{# ---------- Big intro at the top ---------- #}
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true"><span class="blob blob-1"></span><span class="blob blob-2"></span></div>
+  <div class="container">
+    <p class="eyebrow rise" style="--i:0"><span class="dot"></span>Accounting &amp; Finance<span class="hide-sm"> · Robert Gordon University</span></p>
+    <h1 class="hero-name" aria-label="{{ site.name }}">
+      {%- for word in site.name.split(" ") %}<span class="word rise" style="--i:{{ loop.index }}">{% if loop.index > 2 %}<span class="grad">{{ word }}</span>{% else %}{{ word }}{% endif %}</span>{% if loop.index == 2 %}<br>{% else %} {% endif %}{% endfor -%}
+    </h1>
+    <p class="hero-tagline rise" style="--i:5">{{ site.tagline }}</p>
+    <div class="hero-actions rise" style="--i:6">
+      <a class="button" href="/projects/">See my work <span aria-hidden="true">→</span></a>
+      <a class="button ghost" href="/blog/">Read the blog</a>
+    </div>
+  </div>
+</section>
+
+{# ---------- About ---------- #}
+<section class="section">
+  <div class="container about">
+    <div class="reveal"><span class="section-label">About</span><h2 style="margin:0">A bit about me</h2></div>
+    <div class="reveal" style="--i:1">
+      <p>I'm in my third year of an Accounting and Finance degree at Robert Gordon University, graduating in 2028. I'm most drawn to corporate finance and investment, but I'm keen to learn across the whole field.</p>
+      <p>Long term, I want to run my own business, and to use what I build to help the country prosper and support the people who need it most.</p>
+    </div>
+  </div>
+</section>
+
+{# ---------- Focus areas (edit the three cards below) ---------- #}
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal"><div><span class="section-label">Focus</span><h2>What I'm working towards</h2></div></div>
+    <div class="grid">
+      <div class="card reveal" style="--i:0">
+        <span class="card-icon"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-6"/></svg></span>
+        <h3>Corporate finance</h3>
+        <p>How companies raise money, invest it and grow, and the decisions behind the numbers.</p>
+      </div>
+      <div class="card reveal" style="--i:1">
+        <span class="card-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 3"/></svg></span>
+        <h3>Investment</h3>
+        <p>Understanding value, risk and long-term thinking, and putting capital where it does good.</p>
+      </div>
+      <div class="card reveal" style="--i:2">
+        <span class="card-icon"><svg viewBox="0 0 24 24"><path d="M4 20V10l8-6 8 6v10"/><path d="M9 20v-6h6v6"/></svg></span>
+        <h3>Building a business</h3>
+        <p>The long-term goal: start and run something of my own that makes a real difference.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{# ---------- Projects ---------- #}
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <div><span class="section-label">Projects</span><h2>Selected work</h2></div>
+      <a class="link-arrow" href="/projects/">All projects <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="grid">
+      {%- for project in collections.projects | limit(3) %}
+      <a class="card reveal" style="--i:{{ loop.index0 }}" href="{{ project.url }}">
+        <h3>{{ project.data.title }}</h3>
+        <p>{{ project.data.summary }}</p>
+        <span class="card-foot">View project <span aria-hidden="true">→</span></span>
+      </a>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+{# ---------- Latest blog posts ---------- #}
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <div><span class="section-label">Writing</span><h2>Latest posts</h2></div>
+      <a class="link-arrow" href="/blog/">All posts <span aria-hidden="true">→</span></a>
+    </div>
+    <ul class="post-list reveal">
+      {%- for post in collections.posts | limit(3) %}
+      <li><a href="{{ post.url }}">
+        <span class="title">{{ post.data.title }}</span>
+        <time datetime="{{ post.date | isoDate }}">{{ post.date | readableDate }}</time>
+        {% if post.data.description %}<span class="desc">{{ post.data.description }}</span>{% endif %}
+      </a></li>
+      {%- else %}
+      <li class="empty">No posts yet.</li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>

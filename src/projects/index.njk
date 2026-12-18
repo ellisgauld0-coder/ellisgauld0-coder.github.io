@@ -1,0 +1,21 @@
+---
+layout: layouts/base.njk
+title: Projects
+description: Things I've made, studied or worked on.
+permalink: /projects/
+---
+<div class="container wide-wrap">
+  <header class="page-header reveal">
+    <h1>{{ title }}</h1>
+    <p class="lead">{{ description }}</p>
+  </header>
+  <div class="grid">
+    {%- for project in collections.projects %}
+    <a class="card reveal" style="--i:{{ loop.index0 }}" href="{{ project.url }}">
+      <h3>{{ project.data.title }}</h3>
+      <p>{{ project.data.summary }}</p>
+      <span class="card-foot">View project <span aria-hidden="true">→</span></span>
+    </a>
+    {%- endfor %}
+  </div>
+</div>

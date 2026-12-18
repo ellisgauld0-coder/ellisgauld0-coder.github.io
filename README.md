@@ -1,0 +1,145 @@
+# My website
+
+A personal website made of simple text files. You write in **Markdown** (plain
+text with a few symbols for formatting) and a tool called **Eleventy** turns those
+files into web pages.
+
+## Where things live
+
+```
+my-website/
+├── src/                      ← everything you edit is in here
+│   ├── _data/site.json       ← your name, tagline, email, social links, menu
+│   ├── index.njk             ← the home page (intro, focus cards, lists)
+│   ├── resume.md             ← the resume page
+│   ├── blog/                 ← one file per blog post
+│   ├── projects/             ← one file per project
+│   ├── images/               ← put pictures here
+│   ├── css/style.css         ← colours, fonts and animations
+│   └── js/site.js            ← dark-mode switch and scroll animations
+├── .github/workflows/        ← publishes the site to GitHub Pages (don't need to touch)
+└── _site/                    ← the finished site Eleventy builds (don't edit, it's rebuilt)
+```
+
+## See the site on your Mac
+
+Open Terminal and run:
+
+```bash
+cd ~/CLAUDE/my-website
+```
+
+```bash
+npm start
+```
+
+Then open <http://localhost:8080> in your browser. Leave Terminal running: every
+time you save a file, the page refreshes by itself. Press `Ctrl + C` in Terminal to stop.
+
+## First things to change
+
+1. Open `src/_data/site.json` and replace "Your Name", the tagline, the email and
+   the links with your own. This updates every page at once.
+2. Edit the "About" text and the three "Focus" cards in `src/index.njk`
+   (they're plain sentences between `<p>` and `</p>` tags).
+3. Replace the placeholder text in `src/resume.md`.
+
+## Write a new blog post
+
+1. In `src/blog/`, copy `2026-12-18-hello-world.md` and rename the copy, for
+   example `2027-01-05-my-trip.md`. The file name becomes the web address.
+2. Change the top section (between the `---` lines):
+
+   ```
+   ---
+   title: My trip to the coast
+   description: A short summary shown in the post list.
+   date: 2027-01-05
+   ---
+   ```
+
+3. Write your post underneath. It appears on the Blog page and the home page
+   automatically, newest first.
+
+Not ready to publish it? Add `draft: true` to the top section and it stays hidden.
+
+## Add a project
+
+Copy a file in `src/projects/`, rename it, and change `title`, `summary` (the
+one-liner in lists), `order` (1 shows first), and optionally `link` (a URL).
+
+## Add a brand-new page
+
+Create a file in `src/`, e.g. `src/now.md`:
+
+```
+---
+layout: layouts/page.njk
+title: What I'm doing now
+---
+
+Write anything here.
+```
+
+It will be at `/now/`. To put it in the top menu, add a line to `nav` in
+`src/_data/site.json`:
+
+```json
+{ "label": "Now", "url": "/now/" }
+```
+
+## Markdown cheat sheet
+
+| You type                     | You get                 |
+| ---------------------------- | ----------------------- |
+| `## Heading`                 | a section heading       |
+| `**bold**` / `*italic*`      | **bold** / *italic*     |
+| `[text](https://...)`        | a link                  |
+| `- item`                     | a bullet point          |
+| `![description](/images/photo.jpg)` | a picture from `src/images/` |
+| `> quote`                    | an indented quote       |
+
+## Change the look
+
+Open `src/css/style.css`. The colours and fonts are at the top under `:root`;
+`--accent` and `--accent-2` are the two colours used for the gradient on your
+name, the logo and links. The site follows the visitor's light/dark setting,
+and the round button in the top-right switches it by hand.
+
+## Publish on GitHub Pages (free)
+
+You do this once; after that, publishing is one command.
+
+1. Create a free account at <https://github.com>.
+2. Create a new repository (the **+** button → *New repository*). Name it
+   `my-website` (your site will be at `https://YOUR-USERNAME.github.io/my-website/`),
+   or name it `YOUR-USERNAME.github.io` to get the shorter address
+   `https://YOUR-USERNAME.github.io/`. Leave all the "initialize" boxes unticked.
+3. In the repository, go to **Settings → Pages** and under *Source* choose
+   **GitHub Actions**.
+4. In Terminal, send your site to GitHub (replace the address with the one
+   GitHub shows you):
+
+   ```bash
+   cd ~/CLAUDE/my-website
+   git init -b main
+   git add .
+   git commit -m "First version of my website"
+   git remote add origin https://github.com/YOUR-USERNAME/my-website.git
+   git push -u origin main
+   ```
+
+   Git may ask you to sign in to GitHub the first time.
+5. Open the **Actions** tab in your repository and wait for the green tick
+   (about a minute). Your site is live.
+
+### Publishing changes later
+
+```bash
+cd ~/CLAUDE/my-website
+git add .
+git commit -m "New post"
+git push
+```
+
+A minute later the live site is updated.
