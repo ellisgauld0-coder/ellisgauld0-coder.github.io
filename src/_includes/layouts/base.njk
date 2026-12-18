@@ -3,8 +3,35 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  {#- Title and description for this page, also used for the preview card when the link is shared -#}
+  {%- if page.url == "/" %}{% set shareTitle = site.name + " · Accounting & Finance, Robert Gordon University" %}
+  {%- elif title %}{% set shareTitle = title + " · " + site.name %}
+  {%- else %}{% set shareTitle = site.name %}{% endif %}
+  {%- set shareDesc = description or summary or site.description %}
   <title>{% if title and page.url != "/" %}{{ title }} · {% endif %}{{ site.name }}</title>
-  <meta name="description" content="{{ description or site.description }}">
+  <meta name="description" content="{{ shareDesc }}">
+  <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+
+  <!-- Preview card when the link is shared (LinkedIn, WhatsApp, Facebook, X, iMessage...) -->
+  <meta property="og:type" content="{% if page.url.startsWith('/blog/') and page.url != '/blog/' %}article{% else %}website{% endif %}">
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:title" content="{{ shareTitle }}">
+  <meta property="og:description" content="{{ shareDesc }}">
+  <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+  <meta property="og:image" content="{{ site.url }}/images/share-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ site.name }}, in front of Dunnottar Castle">
+  <meta property="og:locale" content="en_GB">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ shareTitle }}">
+  <meta name="twitter:description" content="{{ shareDesc }}">
+  <meta name="twitter:image" content="{{ site.url }}/images/share-card.jpg">
+
+  <!-- Browser tab icon: the EG badge -->
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/images/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0b0d12">
   <script>
@@ -43,6 +70,7 @@
       <p class="footer-links">
         {%- for link in site.links %}<a href="{{ link.url }}">{{ link.label }}</a>{% endfor %}
         {%- if site.email %}<a href="mailto:{{ site.email }}">Email</a>{% endif %}
+        {%- if site.linkedin %}<a href="{{ site.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>{% endif %}
         <a href="#main" class="to-top">Back to top ↑</a>
       </p>
     </div>

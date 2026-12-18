@@ -38,8 +38,10 @@ time you save a file, the page refreshes by itself. Press `Ctrl + C` in Terminal
 
 ## First things to change
 
-1. Open `src/_data/site.json` and replace "Your Name", the tagline, the email and
-   the links with your own. This updates every page at once.
+1. Your email address and LinkedIn profile address are in `src/_data/site.json`
+   ("email" and "linkedin"). Change them there (keep the quote marks) and the
+   "Get in touch" buttons and the footer on every page update.
+   Your name and tagline are in the same file.
 2. Edit the "About" text and the three "Focus" cards in `src/index.njk`
    (they're plain sentences between `<p>` and `</p>` tags).
 3. Replace the placeholder text in `src/resume.md`.
@@ -130,6 +132,10 @@ npm run deploy -- "Added a post about my placement"
 
 About a minute later the live site shows your changes. (If it looks
 unchanged, refresh the page with Cmd + Shift + R.)
+
+**Link preview and tab icon:** when someone shares your site, LinkedIn,
+WhatsApp and others show `src/images/share-card.jpg` (your name over the
+castle). The little icon in the browser tab is `src/images/favicon.svg`.
 
 **Swapping a picture?** Give the new file a new name (for example
 `hero-dunnottar-2.jpg`) and update the name where it's used, rather than
