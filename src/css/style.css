@@ -325,14 +325,14 @@ a.card:hover .card-foot span { transform: translateX(4px); }
 .footer-links a { color: var(--muted); text-decoration: none; }
 .footer-links a:hover { color: var(--text); }
 
-/* ---------- Tartan banner and footer: Clan Keith, weathered (image: src/images/tartan.jpg, woven thread by thread) ---------- */
+/* ---------- Tartan banner and footer: Clan Keith, weathered (image: src/images/tartan.jpg: woven Keith pattern with real wool texture from a free Unsplash photo) ---------- */
 .site-header, .site-header.scrolled, .site-footer {
   /* light text colours so everything reads clearly on the dark tartan */
   --text: #ffffff; --muted: rgba(255, 255, 255, .82); --line: rgba(255, 255, 255, .18);
   --surface: rgba(255, 255, 255, .1);
   color: var(--text);
   background:
-    url("../images/tartan.jpg") 0 -80px / 228px 228px repeat;
+    url("../images/tartan.jpg") 0 -160px / 456px 456px repeat;
   background-color: #4A5B70;
   border-color: rgba(0, 0, 0, .35);
   backdrop-filter: none; -webkit-backdrop-filter: none;
