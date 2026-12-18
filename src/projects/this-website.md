@@ -2,7 +2,7 @@
 title: This website
 summary: My personal site, built with Eleventy and Markdown.
 order: 1
-link: https://github.com/your-username/my-website
+link: https://github.com/ellisgauld0-coder/ellisgauld0-coder.github.io
 ---
 
 I built this site to share my writing and projects. It's made with
