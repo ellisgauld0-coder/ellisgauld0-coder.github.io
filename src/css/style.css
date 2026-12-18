@@ -93,10 +93,15 @@ img { max-width: 100%; height: auto; border-radius: 12px; }
   display: grid; place-items: center; flex: none;
   width: 2.1rem; height: 2.1rem; border-radius: 10px;
   font-size: .8rem; font-weight: 800; letter-spacing: .02em; color: #fff;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  box-shadow: 0 4px 14px var(--glow);
+  /* Dunnottar colours: Keith moss green, slate-blue sea and the warm glow in the clouds */
+  background: linear-gradient(120deg, #4f6b45, #5c7590 45%, #b98a6e 70%, #4f6b45);
+  background-size: 300% 300%;
+  animation: mark-shift 9s ease-in-out infinite;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .35), inset 0 0 0 1px rgba(255, 255, 255, .18);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .45);
   transition: transform .5s var(--ease);
 }
+@keyframes mark-shift { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
 .brand:hover .brand-mark { transform: rotate(-8deg) scale(1.06); }
 .brand-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
@@ -159,7 +164,8 @@ img { max-width: 100%; height: auto; border-radius: 12px; }
 }
 .hero-name .word { display: inline-block; }
 .hero-name .grad {
-  background: linear-gradient(100deg, var(--accent), var(--accent-2) 60%, var(--accent));
+  /* moss green -> sea slate -> sunset glow from the clouds -> back to green, so the loop is seamless */
+  background: linear-gradient(100deg, #9cc58a, #8fb0cf 30%, #e9b796 55%, #8fb0cf 78%, #9cc58a);
   background-size: 200% auto;
   -webkit-background-clip: text; background-clip: text; color: transparent;
   animation: shimmer 8s linear infinite;
@@ -182,26 +188,27 @@ img { max-width: 100%; height: auto; border-radius: 12px; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2.25rem; }
 
 /* Hero with a photo behind it (image: src/images/hero.jpg, phone copy: hero-small.jpg)
-   A soft fade in the page colour sits behind the text on the left (white in light
-   mode, near-black in dark mode) and clears to show the photo on the right. */
+   The photo is dark and stormy, so the text inside it uses light colours and a dark
+   fade sits behind it on the left, clearing towards the castle on the right. */
 .hero-image {
-  --fade-strong: color-mix(in srgb, var(--bg) 88%, transparent);
-  --fade-mid: color-mix(in srgb, var(--bg) 65%, transparent);
-  --fade-clear: color-mix(in srgb, var(--bg) 0%, transparent);
+  --text: #f4f6f8; --muted: #d5dae1; --surface: rgba(12, 16, 24, .55); --line: rgba(255, 255, 255, .22);
+  --on-text: #0b0d12; --accent: #8fb0cf; --accent-2: #9cc58a; --glow: rgba(143, 176, 207, .22);
   display: flex; align-items: center;
   min-height: calc(100svh - 4.25rem);
+  color: var(--text);
   background:
-    linear-gradient(90deg, var(--fade-strong) 0%, var(--fade-mid) 42%, var(--fade-clear) 72%),
-    url("../images/hero.jpg") center / cover no-repeat;
-  background-color: var(--bg);
+    linear-gradient(90deg, rgba(8, 10, 16, .78) 0%, rgba(8, 10, 16, .55) 42%, rgba(8, 10, 16, .12) 75%, rgba(8, 10, 16, 0) 100%),
+    url("../images/hero.jpg") center 45% / cover no-repeat;
+  background-color: #1a1f2a;
 }
 .hero-image > .container { width: 100%; }
-@media (max-width: 640px) {   /* phones: text spans the width, so fade evenly; smaller photo loads faster */
+.hero-image .button.ghost { background: rgba(12, 16, 24, .45); border-color: rgba(255, 255, 255, .35); }
+@media (max-width: 640px) {   /* phones: text spans the width, so darken evenly; smaller photo loads faster */
   .hero-image {
     background:
-      linear-gradient(var(--fade-mid), var(--fade-strong)),
-      url("../images/hero-small.jpg") center / cover no-repeat;
-    background-color: var(--bg);
+      linear-gradient(rgba(8, 10, 16, .55), rgba(8, 10, 16, .7)),
+      url("../images/hero-small.jpg") 72% center / cover no-repeat;
+    background-color: #1a1f2a;
   }
 }
 .hero-image .hero-bg { display: none; }   /* the photo replaces the dot grid and glows */
@@ -317,6 +324,35 @@ a.card:hover .card-foot span { transform: translateX(4px); }
 .footer-links { display: flex; flex-wrap: wrap; gap: 1.25rem; }
 .footer-links a { color: var(--muted); text-decoration: none; }
 .footer-links a:hover { color: var(--text); }
+
+/* ---------- Tartan banner and footer: Clan Keith, weathered (image: src/images/tartan.jpg, woven thread by thread) ---------- */
+.site-header, .site-header.scrolled, .site-footer {
+  /* light text colours so everything reads clearly on the dark tartan */
+  --text: #ffffff; --muted: rgba(255, 255, 255, .82); --line: rgba(255, 255, 255, .18);
+  --surface: rgba(255, 255, 255, .1);
+  color: var(--text);
+  background:
+    url("../images/tartan.jpg") 0 -80px / 228px 228px repeat;
+  background-color: #4A5B70;
+  border-color: rgba(0, 0, 0, .35);
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+.site-header { box-shadow: 0 2px 12px rgba(0, 0, 0, .25); }
+/* text sits on small dark see-through tabs so it reads clearly over the busy check */
+.site-header .brand-name, .site-nav a, .site-footer p:not(.footer-links), .site-footer a, .theme-toggle {
+  background: rgba(10, 14, 20, .62);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  border-radius: 999px;
+}
+.site-header .brand-name { padding: .3rem .8rem; }
+.site-nav { gap: .35rem; }
+.site-nav a:hover { background: rgba(10, 14, 20, .85); }
+.site-footer p:not(.footer-links), .site-footer a { display: inline-block; padding: .3rem .85rem; }
+.footer-links { gap: .5rem; }
+.theme-toggle { border-color: rgba(255, 255, 255, .25); }
+.site-footer { border-top: 0; }
+.site-nav a[aria-current="page"]::after { background: #fff; }
+.theme-toggle { border-color: rgba(255, 255, 255, .3); }
 
 /* ---------- Scroll reveal ---------- */
 .js .reveal { opacity: 0; transform: translateY(1.5rem); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: calc(var(--i, 0) * 80ms); }
