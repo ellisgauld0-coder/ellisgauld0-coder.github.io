@@ -1,6 +1,9 @@
 ---
 layout: layouts/base.njk
 ---
+{#- Posts are listed newest first, so the older post comes after this one in the list -#}
+{%- set olderPost = collections.posts | getNextCollectionItem(page) -%}
+{%- set newerPost = collections.posts | getPreviousCollectionItem(page) -%}
 <section class="page-banner">
   {% include "partials/photo.njk" %}
   <div class="container narrow">
@@ -8,6 +11,7 @@ layout: layouts/base.njk
       <a class="back-link rise" style="--i:0" href="/blog/">← Blog</a>
       <h1 class="rise" style="--i:1">{{ title }}</h1>
       {% if date %}<p class="meta rise" style="--i:2"><time datetime="{{ date | isoDate }}">{{ date | readableDate }}</time>{% for t in tags %}{% if t != "posts" %}<span class="chip">{{ t }}</span>{% endif %}{% endfor %}</p>{% endif %}
+      <p class="reading-time rise" style="--i:3">{{ content | readingTime }}</p>
     </header>
   </div>
 </section>
@@ -16,5 +20,15 @@ layout: layouts/base.njk
     <div class="prose reveal">
       {{ content | safe }}
     </div>
+    {%- if olderPost or newerPost %}
+    <nav class="post-nav reveal" aria-label="More posts">
+      {%- if olderPost %}
+      <a class="post-nav-link prev" href="{{ olderPost.url }}" rel="prev"><span class="post-nav-label">← Previous post</span><span class="post-nav-title">{{ olderPost.data.title }}</span></a>
+      {%- else %}<span></span>{% endif %}
+      {%- if newerPost %}
+      <a class="post-nav-link next" href="{{ newerPost.url }}" rel="next"><span class="post-nav-label">Next post →</span><span class="post-nav-title">{{ newerPost.data.title }}</span></a>
+      {%- endif %}
+    </nav>
+    {%- endif %}
   </article>
 </section>

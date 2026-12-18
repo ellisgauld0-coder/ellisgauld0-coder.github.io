@@ -1,0 +1,19 @@
+---
+layout: layouts/base.njk
+title: Lost at sea
+description: This page couldn't be found.
+permalink: 404.html
+eleventyExcludeFromCollections: true
+---
+{#- GitHub Pages shows this page automatically for any address that doesn't exist (it must be called 404.html, at the top level of the site) -#}
+<section class="hero hero-image lost">
+  {% include "partials/photo.njk" %}
+  <div class="container">
+    <p class="eyebrow rise" style="--i:0"><span class="dot"></span>Error 404</p>
+    <h1 class="hero-name lost-title rise" style="--i:1">Lost at <span class="grad">sea</span></h1>
+    <p class="hero-tagline rise" style="--i:2">The page you were looking for has drifted off the map. Let's get you back to dry land.</p>
+    <div class="hero-actions rise" style="--i:3">
+      <a class="button" href="/">Back to the homepage <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>

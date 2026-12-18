@@ -23,6 +23,11 @@ export default function (eleventyConfig) {
   eleventyConfig.addGlobalData("buildVersion", buildVersion);
   // The current year, for the footer
   eleventyConfig.addGlobalData("year", () => new Date().getFullYear());
+  // Rough reading time for a post: "3 min read" (about 220 words a minute)
+  eleventyConfig.addFilter("readingTime", (html) => {
+    const words = String(html || "").replace(/<[^>]+>/g, " ").trim().split(/\s+/).filter(Boolean).length;
+    return `${Math.max(1, Math.round(words / 220))} min read`;
+  });
   // First n items of a list
   eleventyConfig.addFilter("limit", (arr, n) => (arr || []).slice(0, n));
 

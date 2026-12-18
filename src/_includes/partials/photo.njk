@@ -1,2 +1,8 @@
-{#- The castle photo behind the homepage hero and the page banners: zooms slowly and drifts as you scroll -#}
-<div class="photo-layer" aria-hidden="true"><div class="photo-move"><div class="photo"></div></div></div>
+{#- The photo behind the homepage hero and the page banners: zooms slowly and drifts as you scroll.
+    Each part of the site has its own banner photo (set in src/css/style.css, "Banner photos"):
+    Blog → North Sea coast, Projects → Stonehaven harbour, Resume → Aberdeen granite. Anything else → the castle. -#}
+{%- set photoClass = "" -%}
+{%- if page.url.startsWith("/blog/") %}{% set photoClass = "photo-north-sea" %}
+{%- elif page.url.startsWith("/projects/") %}{% set photoClass = "photo-stonehaven" %}
+{%- elif page.url.startsWith("/resume/") %}{% set photoClass = "photo-aberdeen" %}{% endif -%}
+<div class="photo-layer {{ photoClass }}" aria-hidden="true"><div class="photo-move"><div class="photo"></div></div></div>

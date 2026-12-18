@@ -400,6 +400,74 @@ main:has(> .section:last-child) + .site-footer { margin-top: 0; }   /* the foote
   .page-banner .photo-layer::after { background: linear-gradient(rgba(8, 10, 16, .6), rgba(8, 10, 16, .78)); }
 }
 
+/* Banner photos for each part of the site (all free under the Unsplash licence):
+   Blog:     North Sea coast with wooden wave breakers, by Peter Hoogmoed
+             https://unsplash.com/photos/bZeHmXp8KQc
+   Projects: Stonehaven harbour, by Miraxh Tereziu
+             https://unsplash.com/photos/vFV0Xb02Yjw
+   Resume:   Marischal College, Aberdeen granite, by Aleksi Partanen
+             https://unsplash.com/photos/C_HJw4ZBFCc
+   Castle (homepage and anything else): Dunnottar Castle, by John Roberts
+             https://unsplash.com/photos/W6wJvZz3f1U
+   To swap one, save the new picture under a NEW file name and change it here. */
+.photo-north-sea .photo { background-image: url("../images/banner-north-sea.jpg"); --photo-pos: center 55%; }
+.photo-stonehaven .photo { background-image: url("../images/banner-stonehaven.jpg"); --photo-pos: center 60%; }
+.photo-aberdeen .photo { background-image: url("../images/banner-aberdeen.jpg"); --photo-pos: center 30%; }
+@media (max-width: 640px) {
+  .photo-north-sea .photo { background-image: url("../images/banner-north-sea-small.jpg"); --photo-pos: center center; }
+  .photo-stonehaven .photo { background-image: url("../images/banner-stonehaven-small.jpg"); --photo-pos: 75% center; }
+  .photo-aberdeen .photo { background-image: url("../images/banner-aberdeen-small.jpg"); --photo-pos: 40% center; }
+}
+
+/* The banner's bottom melts into the page: a long fade to near-black, and the
+   faint tartan below fades in gently instead of starting at a hard line */
+.page-banner::after { height: 70%; background: linear-gradient(to bottom, rgba(11, 13, 18, 0), rgba(11, 13, 18, .55) 45%, rgba(11, 13, 18, .9) 80%, #0b0d12); }
+/* stop the photo 2px short of the edge, so a sliver of it can't peek through as a thin light line */
+.page-banner { background-color: #0b0d12; }
+.page-banner .photo-layer { bottom: 2px; }
+.page-banner + .section-tartan::before {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14rem);
+          mask-image: linear-gradient(to bottom, transparent, #000 14rem);
+}
+
+/* Phones: on the homepage the castle sits below the buttons instead of behind the name.
+   The text moves up, the photo starts lower down and fades softly into the dark sky above. */
+@media (max-width: 640px) {
+  .home .hero-image { align-items: flex-start; padding-top: 2.75rem; }
+  .home .hero-image .photo {
+    top: 39%;
+    --photo-pos: 68% 38%;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 30%);
+            mask-image: linear-gradient(to bottom, transparent, #000 30%);
+  }
+  .home .hero-image .photo-layer::after { background: linear-gradient(rgba(8, 10, 16, .35), rgba(8, 10, 16, .45)); }
+  .home .hero-image::after { height: 12%; }
+}
+
+/* ---------- Blog posts: reading time and previous / next links ---------- */
+.reading-time { margin: .4rem 0 0; color: var(--muted); font-size: .9rem; }
+.post-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+.post-nav-link {
+  display: flex; flex-direction: column; gap: .35rem; padding: 1.1rem 1.25rem;
+  border: 1px solid var(--line); border-radius: var(--radius, 14px); background: rgba(18, 21, 28, .82);
+  color: var(--text); text-decoration: none;
+  transition: border-color .4s var(--ease), transform .6s var(--ease), box-shadow .6s var(--ease);
+}
+.post-nav-link.next { grid-column: 2; text-align: right; }
+.post-nav-link:hover { border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); transform: translateY(-3px); box-shadow: 0 14px 34px var(--glow); }
+.post-nav-label { color: #bcb4b3; font-size: .8rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.post-nav-title { font-weight: 600; }
+@media (max-width: 560px) {
+  .post-nav { grid-template-columns: 1fr; }
+  .post-nav-link.next { grid-column: 1; }
+  .post-nav > span:empty { display: none; }
+}
+
+/* ---------- 404 page: "Lost at sea" over the castle ---------- */
+.lost { min-height: calc(100svh - 4.25rem); }
+.lost-title { max-width: none; }
+main:has(> .lost) + .site-footer { margin-top: 0; }
+
 /* ---------- Page transitions: pages fade into each other (View Transitions API) ---------- */
 ::view-transition-old(root) { animation: vt-fade-out .45s var(--ease) both; }
 ::view-transition-new(root) { animation: vt-fade-in .7s var(--ease) both; }

@@ -137,6 +137,15 @@ unchanged, refresh the page with Cmd + Shift + R.)
 WhatsApp and others show `src/images/share-card.jpg` (your name over the
 castle). The little icon in the browser tab is `src/images/favicon.svg`.
 
+**Banner photos:** each part of the site has its own photo at the top:
+Blog `banner-north-sea.jpg`, Projects `banner-stonehaven.jpg`, Resume
+`banner-aberdeen.jpg` (each with a `-small` copy for phones). They're free
+Unsplash photos; the photographers are credited in `src/css/style.css`
+under "Banner photos", which is also where you swap them.
+
+**Missing pages:** anyone who visits an address that doesn't exist sees
+the "Lost at sea" page, `src/404.njk`. GitHub Pages picks it up automatically.
+
 **Swapping a picture?** Give the new file a new name (for example
 `hero-dunnottar-2.jpg`) and update the name where it's used, rather than
 overwriting the old file with the same name. Browsers keep saved copies of
