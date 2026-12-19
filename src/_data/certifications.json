@@ -1,0 +1,39 @@
+{
+  "_howto": "When you finish one: change \"done\" to true, put the date you finished it in \"date\" (like \"2026-12-22\"), and paste the certificate's link into \"url\". For the Forage ones, write one sentence in \"note\" about what you actually did. Only items marked done show on the site.",
+
+  "simulations": [
+    { "name": "Audit Job Simulation (Career Catalyst)", "company": "KPMG", "done": false, "date": "", "url": "", "note": "" },
+    { "name": "Tax Job Simulation (Career Catalyst)", "company": "KPMG", "done": false, "date": "", "url": "", "note": "" },
+    { "name": "Digital Assurance Job Simulation", "company": "PwC", "done": false, "date": "", "url": "", "note": "" },
+    { "name": "Investment Banking Job Simulation", "company": "JPMorgan Chase", "done": false, "date": "", "url": "", "note": "" },
+    { "name": "Job Simulation (change to the one you pick)", "company": "Deloitte / EY / Citi", "done": false, "date": "", "url": "", "note": "" }
+  ],
+
+  "groups": [
+    {
+      "title": "Finance & Excel",
+      "items": [
+        { "name": "Master Microsoft Excel", "issuer": "LinkedIn Learning", "done": false, "date": "", "url": "" },
+        { "name": "Corporate Finance Foundations", "issuer": "LinkedIn Learning", "done": false, "date": "", "url": "" },
+        { "name": "Excel for Accountants", "issuer": "LinkedIn Learning", "done": false, "date": "", "url": "" },
+        { "name": "Python in Excel for Financial Professionals", "issuer": "LinkedIn Learning", "done": false, "date": "", "url": "" },
+        { "name": "Careers in Finance", "issuer": "Corporate Finance Institute", "done": false, "date": "", "url": "" }
+      ]
+    },
+    {
+      "title": "AI",
+      "items": [
+        { "name": "Career Essentials in Generative AI", "issuer": "Microsoft and LinkedIn", "done": false, "date": "", "url": "" },
+        { "name": "AI Fluency: Framework & Foundations", "issuer": "Anthropic Academy", "done": false, "date": "", "url": "" },
+        { "name": "Artificial Intelligence Fundamentals", "issuer": "IBM SkillsBuild", "done": false, "date": "", "url": "" }
+      ]
+    },
+    {
+      "title": "Professional skills",
+      "items": [
+        { "name": "Master Microsoft PowerPoint", "issuer": "LinkedIn Learning", "done": false, "date": "", "url": "" },
+        { "name": "Career Essentials in Project Management", "issuer": "LinkedIn Learning", "done": false, "date": "", "url": "" }
+      ]
+    }
+  ]
+}

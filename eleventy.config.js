@@ -5,6 +5,11 @@ export default function (eleventyConfig) {
   // Fixes links when the site lives in a sub-folder (e.g. username.github.io/my-website/)
   eleventyConfig.addPlugin(HtmlBasePlugin);
 
+  // Posts and projects marked "draft: true" aren't built at all, so they can't be found online
+  eleventyConfig.addPreprocessor("drafts", "*", (data) => {
+    if (data.draft) return false;
+  });
+
   // Copy CSS and images straight into the finished site
   eleventyConfig.addPassthroughCopy("src/css");
   eleventyConfig.addPassthroughCopy("src/images");

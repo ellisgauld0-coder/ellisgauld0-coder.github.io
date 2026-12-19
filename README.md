@@ -65,6 +65,18 @@ time you save a file, the page refreshes by itself. Press `Ctrl + C` in Terminal
 
 Not ready to publish it? Add `draft: true` to the top section and it stays hidden.
 
+## Add a finished certificate or job simulation
+
+Open `src/_data/certifications.json`. Find the one you've finished and:
+
+1. change `"done": false` to `"done": true`
+2. put the date you finished in `"date"`, like `"2026-12-22"`
+3. paste the certificate's link into `"url"`
+4. for a Forage simulation, write one sentence in `"note"` about what you did
+
+Only finished ones show on the Resume page: Forage simulations under
+Experience, the rest under Certifications. Then publish as usual.
+
 ## Add a project
 
 Copy a file in `src/projects/`, rename it, and change `title`, `summary` (the
